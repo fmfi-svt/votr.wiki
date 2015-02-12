@@ -1,4 +1,4 @@
-Tu je zoznam tagov pre chybové hlášky. Všeobecný úvod do chybových logov je v #60.
+Tu je zoznam tagov pre chybové hlášky. Všeobecný úvod do chybových logov je v [#60](https://github.com/fmfi-svt/votr/pull/60).
 
 ### %open
 Chyba je nevyriešená a nevieme, čo ju spôsobilo.
@@ -20,3 +20,6 @@ Votr sa úspešne pripojil na AIS a dostal chybový HTTP status (503, 500 apod).
 
 ### %LoggedOutError
 REST login vypršal, treba nový cosign cookie. Netreba riešiť.
+
+### %afterconnerror
+Tento `aisikl.exceptions.AISParseError: Unexpected script in result frame response` vznikol preto, že AIS povedal `Interna chyba: Interna chyba: WebUI - Spracovanie predosleho requestu este neskoncilo.`, lebo Votr poslal ďalší request príliš skoro po poslednom %ConnectionError. To je neškodné (používateľ asi uvidí iba ten ConnectionError), ale nechceme to v logoch. Issue [#62](https://github.com/fmfi-svt/votr/issues/62).
