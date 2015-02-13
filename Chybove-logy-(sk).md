@@ -23,3 +23,10 @@ REST login vypršal, treba nový cosign cookie. Netreba riešiť.
 
 ### %afterconnerror
 Tento `aisikl.exceptions.AISParseError: Unexpected script in result frame response` vznikol preto, že AIS povedal `Interna chyba: Interna chyba: WebUI - Spracovanie predosleho requestu este neskoncilo.`, lebo Votr poslal ďalší request príliš skoro po poslednom %ConnectionError. To je neškodné (používateľ asi uvidí iba ten ConnectionError), ale nechceme to v logoch. Issue [#62](https://github.com/fmfi-svt/votr/issues/62).
+
+### %badrequest
+Používateľ zadal zlú URL. To teoreticky nie je naša chyba, ale mohli by sme to riešiť lepšie (issue [#65](https://github.com/fmfi-svt/votr/issues/65)).
+ValueErrory medzi 2014-12-18 a 2015-01-08: na konci URL chýba bodka.
+
+### %issue*N*
+Popísané v danom GitHub issue.
