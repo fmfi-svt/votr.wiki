@@ -28,5 +28,8 @@ Tento `aisikl.exceptions.AISParseError: Unexpected script in result frame respon
 Používateľ zadal zlú URL. To teoreticky nie je naša chyba, ale mohli by sme to riešiť lepšie (issue [#65](https://github.com/fmfi-svt/votr/issues/65)).
 ValueErrory medzi 2014-12-18 a 2015-01-08: na konci URL chýba bodka.
 
+### %deployerror
+Deployli sme novú verziu Votru, ktorá mení formát sessionov, respektíve nejakú triedu ukladanú v sessionoch (napr. Application), a zabudli sme vymazať sessiony, takže Votr načítal dáta v starom formáte.
+
 ### %issue*N*
 Popísané v danom GitHub issue.
