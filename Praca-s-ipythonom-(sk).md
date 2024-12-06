@@ -2,12 +2,13 @@ Pri vývoji Votru sa často hodí experimentovať. Keď vývojár pridáva podpo
 
 Notebooky sú kríženci medzi normálnym príkazovým riadkom a skriptami. Príkazy sa dajú písať po jednom podľa aktuálnej situácie, ale keď treba, celý program sa dá spustiť odznova.
 
-### Ako nainštalovať a spustiť IPython a Jupyter
+### Ako nainštalovať a spustiť JupyterLab
 
 ```
-pip install jupyter
-jupyter notebook
+./x uv run --with jupyterlab jupyter lab
 ```
+
+Bonus: vyrob adresár `notebooks` a spusti Jupyter s `--preferred-dir=notebooks`.
 
 ### Čo napísať do nového notebooku
 
@@ -48,28 +49,54 @@ Funkcia `get_login_params()` si prvýkrát vypýta meno a heslo a uloží ho v `
 client = create_client(ais_beta, get_login_params())
 ```
 
-### Ako sa prihlásiť s Cosign cookie
+### Ako sa prihlásiť s cookie
 
 ```py
 client = create_client(ais, dict(
-    type='cosigncookie',
-    ais_cookie='hodnota cosign-filter-ais2.uniba.sk',
-    rest_cookie='hodnota cosign-filter-votr-api.uniba.sk'))
+    type='cookie',
+    ais_cookie='hodnota JSESSIONID cookie z ais2.uniba.sk',
+    rest_cookie='hodnota JSESSIONID cookie z votr-api.uniba.sk'))
 ```
 
 `rest_cookie` je nepovinné.
 
 ### Ako spustiť celý notebook odznova
 
-Stlačíme "Kernel" -> "Restart & Run All".
+Stlačíme "Kernel" &rightarrow; "Restart Kernel and Run All Cells".
 
-Hodí sa pridať si na to klávesovú skratku. Stlačíme "Help" -> "Edit Keyboard Shortcuts", nájdeme "restart kernel and run all cells", a pridáme napríklad `9,9` (t.j. dvakrát za sebou stlačiť "9").
+Hodí sa pridať si na to klávesovú skratku. Podľa https://stackoverflow.com/a/65304663:
+
+* Otvor "Settings" &rightarrow; "Settings Editor".
+* Vpravo hore stlač "JSON Settings Editor" alebo "Advanced Settings Editor".
+* Otvor "Keyboard Shortcuts".
+* Napíš do "User Preferences":
+  ```json
+  {
+      "shortcuts": [
+          {
+              "args": {},
+              "command": "runmenu:restart-and-run-all",
+              "keys": [
+                  "9",
+                  "9"
+              ],
+              "selector": "[data-jp-code-runner]"
+          }
+      ]
+  }
+  ```
+* Ulož nastavenia s Ctrl+S.
+* Odteraz keď v notebooku dvakrát za sebou stlačíš "9", notebook sa vykoná odznovu.
 
 ### Ako vyrábať notebooky v podadresári
 
-Najjednoduchšie je vyrábať notebooky v koreni Votru, ale ak ich chceme mať uložené v podadresári (povedzme `votr/notebooks`), treba na začiatok pridať:
+Cez `uv` už to funguje samo od seba. Kedysi bolo treba na začiatok notebooku napísať:
+
+<del>
 
 ```py
 import sys
 sys.path[0] = '..'
 ```
+
+</del>
