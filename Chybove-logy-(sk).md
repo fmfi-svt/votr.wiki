@@ -21,6 +21,9 @@ Votr sa úspešne pripojil na AIS a dostal chybový HTTP status (503, 500 apod).
 ### %LoggedOutError
 REST login vypršal, treba nový cosign cookie. Netreba riešiť.
 
+### %KnownLoginError
+Rôzne problémy čo môžu nastať počas loginu o ktorých vieme a netreba ich riešiť.
+
 ### %afterconnerror
 Tento `aisikl.exceptions.AISParseError: Unexpected script in result frame response` vznikol preto, že AIS povedal `Interna chyba: Interna chyba: WebUI - Spracovanie predosleho requestu este neskoncilo.`, lebo Votr poslal ďalší request príliš skoro po poslednom %ConnectionError. To je neškodné (používateľ asi uvidí iba ten ConnectionError), ale nechceme to v logoch. Issue [#62](https://github.com/fmfi-svt/votr/issues/62).
 
@@ -33,3 +36,6 @@ Deployli sme novú verziu Votru, ktorá mení formát sessionov, respektíve nej
 
 ### %issue*N*
 Popísané v danom GitHub issue.
+
+### %commit*HHHHHHHHHH*
+Fixnuté v danom Git commite (ak nemá issue).
