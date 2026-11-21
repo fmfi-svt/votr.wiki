@@ -17,31 +17,42 @@ from nbenv import *
 client = await create_client(ais, get_login_params())
 ```
 
-To spustíme (Shift+Enter) a dostaneme nový `client`. Čo sa s ním dá robiť:
+Spusti to s Shift+Enter.
+
+(Funkcia `get_login_params()` si prvýkrát vypýta meno a heslo a uloží ho v `/tmp/votrlogin-$USER`. Vďaka tomu nebude heslo nikdy viditeľné na obrazovke alebo uložené v ipynb súbore.)
+
+Keď máš `client`, môžeš ho všelijako použiť:
 
 ```py
 # Volať fladgejt metódy
 await client.get_som_student()
 
-# Zistiť zoznam aplikácii
+# Zistiť zoznam AIS aplikácií a ich URLky
 await aisikl.portal.get_apps(client.context)
 
-# Otvárať aplikácie, ktoré už poznáme
+# Otvárať aplikácie, ktoré už fladgejt pozná
 app = await client._open_administracia_studia()
 
-# Otvárať nové aplikácie
-url = '/ais/servlets/WebUIServlet?...'
-app, ops = await Application.open(client.context, url)
-await app.awaited_open_main_dialog(ops)
+# Otvárať nové aplikácie, ktoré ešte nepozná, cez URL
+url = "/ais/servlets/WebUIServlet?..."
+app, ops = await Application.open(client.context, url); ops
+await ops.expect_one(OpenDialogOp).perform()
 
-# Robiť veci v otvorených aplikáciach
+# Zistiť zoznam komponentov v aktuálnom dialógu
 app.d.components
-await app.d.nejakyTextField.write('obsah')
-with app.collect_operations() as ops: await app.d.nejakyButton.click()
-await app.awaited_open_dialog(ops)
+
+# Narábať s nimi
+await app.d.nejakyTextField.write("obsah")
+await app.d.nejakyButton.click()
+
+# Robiť veci ktoré spôsobia iné veci - viď vysvetlenie v operations.py
+# (tamto ;ops na konci povie IPythonu aby ich rovno vypísal)
+ops = await app.d.nejakyButton.click(return_ops=True); ops
+# Vzápätí, podľa toho čo vypísal, tie operácie vykonajme, napr.:
+await ops.expect_one(OpenDialogOp).perform()
 ```
 
-Funkcia `get_login_params()` si prvýkrát vypýta meno a heslo a uloží ho v `/tmp/votrlogin-$USER`. Vďaka tomu nebude heslo nikdy viditeľné na obrazovke alebo uložené v ipynb súbore.
+Tip: Ak dostaneš výsledok tvaru `<coroutine object ...>`, znamená to že ti niekde chýba `await`.
 
 ### Ako v AISe zistiť ID konkrétnych komponentov
 
@@ -62,8 +73,8 @@ client = await create_client(ais_beta, get_login_params())
 
 ```py
 client = await create_client(ais, dict(
-    type='cookie',
-    ais_cookie='hodnota JSESSIONID cookie z ais2.uniba.sk',
+    type="cookie",
+    ais_cookie="hodnota JSESSIONID cookie z ais2.uniba.sk",
 ))
 ```
 
@@ -94,16 +105,3 @@ Hodí sa pridať si na to klávesovú skratku. Podľa https://stackoverflow.com/
   ```
 * Ulož nastavenia s Ctrl+S.
 * Odteraz keď v notebooku dvakrát za sebou stlačíš "9", notebook sa vykoná odznovu.
-
-### Ako vyrábať notebooky v podadresári
-
-Cez `uv` už to funguje samo od seba. Kedysi bolo treba na začiatok notebooku napísať:
-
-<del>
-
-```py
-import sys
-sys.path[0] = '..'
-```
-
-</del>
